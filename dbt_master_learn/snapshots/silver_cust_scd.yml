@@ -1,0 +1,11 @@
+version: 2
+snapshots:
+  - name: silver_cust_scd
+    relation: ref('silver_customer') # source('my_source', 'my_table') or ref('my_model')
+    config:
+      database: dbt_master_dev
+      schema: silver
+      strategy: timestamp 
+      unique_key: customer_id
+      updated_at: updated_at
+      dbt_valid_to_current: "timestamp('9999-12-31 23:59:59')"
